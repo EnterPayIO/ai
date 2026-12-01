@@ -1,0 +1,19 @@
+{
+  "name": "enterpay",
+  "description": "Skills for EnterPay crypto payment integrations",
+  "owner": {
+    "name": "EnterPay",
+    "email": "info@enterpay.com"
+  },
+  "plugins": [
+    {
+      "name": "enterpay",
+      "source": "./",
+      "description": "Skills for EnterPay crypto payment integrations: checkout sessions, payment intents, webhooks and API keys",
+      "version": "0.1.0",
+      "author": {
+        "name": "EnterPay"
+      }
+    }
+  ]
+}
