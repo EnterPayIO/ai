@@ -1,0 +1,19 @@
+{
+  "name": "enterpay",
+  "displayName": "EnterPay",
+  "description": "Skills for EnterPay crypto payment integrations: checkout sessions, payment intents, webhooks and API keys",
+  "version": "0.1.0",
+  "author": {
+    "name": "EnterPay",
+    "url": "https://enterpay.com"
+  },
+  "homepage": "https://enterpay.com",
+  "documentationUrl": "https://api.enterpay.io/docs",
+  "supportUrl": "https://enterpay.com/contact",
+  "privacyPolicyUrl": "https://enterpay.com/privacy",
+  "termsOfServiceUrl": "https://enterpay.com/terms",
+  "icon": "./.claude-plugin/icon.png",
+  "repository": "https://github.com/EnterPayIO/ai",
+  "license": "MIT",
+  "keywords": ["enterpay", "payments", "crypto", "checkout", "webhooks", "usdc"]
+}
