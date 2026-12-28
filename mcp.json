@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "enterpay": {
+      "url": "https://dev-mcp.enterpay.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:ENTERPAY_API_KEY}"
+      }
+    }
+  }
+}

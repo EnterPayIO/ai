@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Connect this project to the EnterPay testing environment - sign up, complete KYB, add the API key, and check the connection
+description: Connect this project to the EnterPay testing environment - sign up, complete KYB, add the API key, check the connection, and connect the MCP server
 ---
 
 # EnterPay setup
@@ -58,7 +58,17 @@ Read the result:
 
 If the key prefix is `sk_live_`, warn the user that it is a production key: it does not work on the testing environment and must stay out of development setups.
 
-## 5. Next steps
+## 5. Connect the MCP server
+
+The plugin includes the EnterPay MCP server, which lets you work with the user's testing account directly. Check whether EnterPay MCP tools such as `get_account_info` are available to you.
+
+- **Available:** call `get_account_info`. It only reads data. Tell the user the business name, the key's mode, and whether `payments_enabled` is `true`. If it is `false`, KYB is not approved yet, so reads work but creating payments does not.
+- **Not available in Claude Code:** tell the user to run `/plugin configure enterpay@enterpay`, enter the same `sk_test_` key from the dashboard (not by pasting it into the chat), keep the testing MCP server URL, and start a new session.
+- **Not available in Cursor:** tell the user to set `ENTERPAY_API_KEY` to the key in the environment Cursor starts from, then restart Cursor.
+
+The MCP server is optional. Skip this step if the user does not want it.
+
+## 6. Next steps
 
 Tell the user what comes next:
 
