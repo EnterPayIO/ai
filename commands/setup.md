@@ -60,9 +60,13 @@ If the key prefix is `sk_live_`, warn the user that it is a production key: it d
 
 ## 5. Connect the MCP server
 
-The plugin includes the EnterPay MCP server, which lets you work with the user's testing account directly. Check whether EnterPay MCP tools such as `get_account_info` are available to you.
+The plugin includes the EnterPay MCP server, which lets you work with the user's testing account directly. Check whether EnterPay MCP tools such as `get_account_info` are available to you. If they are not, skip to the matching "Not available" case below.
 
-- **Available:** call `get_account_info`. It only reads data. Tell the user the business name, the key's mode, and whether `payments_enabled` is `true`. If it is `false`, KYB is not approved yet, so reads work but creating payments does not.
+Call `get_account_info`. It only reads data. Then follow the case that matches:
+
+- **It returns the account:** tell the user the business name, the key's mode, and whether `payments_enabled` is `true`. Ask the user to confirm that this is the account they expect. In Claude Code, a claude.ai connector for the same EnterPay MCP URL takes priority over the plugin's server and uses its own key. If the account is not the expected one, ask the user to turn that connector off and start a new session. If `payments_enabled` is `false`, KYB is not approved yet, so reads work but creating payments does not.
+- **The mode is live:** warn the user that the MCP server is connected to their production account, where checkouts are real. Do not create or expire anything. This command is for the testing environment, so suggest a `sk_test_` key with `https://dev-mcp.enterpay.com/mcp`.
+- **It returns `invalid_api_key` or `key_revoked`:** the server is reachable but the key was rejected. Ask the user to check that the key was copied in full, and that key and URL match: `sk_test_` with `https://dev-mcp.enterpay.com/mcp`, `sk_live_` with `https://mcp.enterpay.com/mcp`. A key from the other environment is rejected too. They correct it with `/plugin configure enterpay@enterpay` in Claude Code, or `ENTERPAY_API_KEY` in Cursor, then start a new session or restart Cursor.
 - **Not available in Claude Code:** tell the user to run `/plugin configure enterpay@enterpay`, enter the same `sk_test_` key from the dashboard (not by pasting it into the chat), keep the testing MCP server URL, and start a new session.
 - **Not available in Cursor:** tell the user to set `ENTERPAY_API_KEY` to the key in the environment Cursor starts from, then restart Cursor.
 

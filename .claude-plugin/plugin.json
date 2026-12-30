@@ -16,11 +16,21 @@
   "repository": "https://github.com/EnterPayIO/ai",
   "license": "MIT",
   "keywords": ["enterpay", "payments", "crypto", "checkout", "webhooks", "usdc", "mcp"],
+  "mcpServers": {
+    "enterpay": {
+      "type": "http",
+      "url": "${user_config.mcp_url}",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
+    }
+  },
   "userConfig": {
     "api_key": {
       "type": "string",
       "title": "EnterPay API key",
-      "description": "API key for the EnterPay MCP server: sk_test_… for testing, sk_live_… for production. Leave it empty to use only the skills and commands.",
+      "description": "API key for the EnterPay MCP server: sk_test_… for testing, sk_live_… for production. Press Esc to skip: the skills and commands still work, but the MCP server shows as failed until you add a key or turn it off in /mcp.",
+      "required": true,
       "sensitive": true
     },
     "mcp_url": {
