@@ -21,6 +21,10 @@ Before writing integration code, check the current API contract at https://dev-a
 
 The two environments are fully separate: separate accounts, keys, webhook endpoints, and data. A key only works on its own environment.
 
+## MCP tools
+
+If EnterPay MCP tools such as `get_account_info` are available, use them to check the account, look up sessions and transactions, and search the docs instead of guessing. Tool results start with **TEST MODE** or **LIVE MODE**. In live mode, created checkouts and payment intents are real, so confirm with the user before calling a create or expire tool.
+
 ## Choose the flow
 
 - **Checkout sessions (default).** `POST /v1/checkout/sessions`, then redirect the customer to the returned `checkout_url`. The customer chooses a cryptocurrency and pays on EnterPay's hosted page. Use this unless the merchant needs its own payment screen. Useful options: `metadata.order_id` to link the session to your order, `metadata.allowed_assets` (for example `["USDT", "USDC"]`) to limit which cryptocurrencies the customer can choose, `expires_in` in seconds (default 1800), and `success_url` / `cancel_url`, which must be HTTPS (`http://localhost` is rejected).
